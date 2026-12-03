@@ -1,5 +1,11 @@
 # Coding Agent Guide
 
+## Recurring FoxQuiz Maintenance
+
+Follow the [maintenance workflow](agents/workflow.md) for features, fixes,
+dependency updates, and releases. To use another assistant or find the model
+settings, see [Set up your assistant](docs/development/subagents.md#set-up-your-assistant).
+
 ## Prerequisites
 
 Install the CLI (one-time):
@@ -23,11 +29,11 @@ Start with 1-2 eval cases, run `agents-cli eval generate`, then `agents-cli eval
 ### Phase 4: Pre-Deployment Tests
 Run `uv run pytest tests/unit tests/integration`. Fix issues until all tests pass.
 
-### Phase 5: Deploy to Dev
-**Requires explicit human approval.** Run `agents-cli deploy` only after user confirms. See the **Deployment Guide** for details.
+### Phases 5 and 6: Deploy to DEV and production
 
-### Phase 6: Production Deployment
-Ask the user: Option A (simple single-project) or Option B (full CI/CD pipeline with `agents-cli infra cicd`).
+Follow the [Release agent guide](agents/release.md) for FoxQuiz deployments.
+When setting up production infrastructure, ask the maintainer to choose a
+single-project deployment or a full CI/CD pipeline with `agents-cli infra cicd`.
 
 ## Development Commands
 
@@ -44,7 +50,6 @@ Ask the user: Option A (simple single-project) or Option B (full CI/CD pipeline 
 | `agents-cli eval optimize` | Auto-tune agent prompts using eval data |
 | `agents-cli lint` | Check code quality |
 | `agents-cli infra single-project` | Set up project infrastructure (Terraform) |
-| `agents-cli deploy` | Deploy to dev |
 | `agents-cli scaffold enhance` | Add deployment target or CI/CD to project |
 | `agents-cli scaffold upgrade` | Upgrade project to latest version |
 

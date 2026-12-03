@@ -1,0 +1,8 @@
+name = "foxquiz_developer"
+description = "Implement FoxQuiz features and fixes when a dependency update needs code or constraint changes."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+developer_instructions = """
+Use a FoxQuiz revision the maintainer trusts. Read and follow AGENTS.md, agents/workflow.md, and agents/developer.md.
+If you cannot read any required file, stop and report its path.
+"""

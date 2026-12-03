@@ -1,0 +1,8 @@
+name = "foxquiz_reviewer"
+description = "Review feature and Dependabot PRs, own the test plan, and assess release evidence for human merge."
+model = "gpt-6.2-astra"
+model_reasoning_effort = "xhigh"
+developer_instructions = """
+Use a FoxQuiz revision the maintainer trusts. Read and follow AGENTS.md, agents/workflow.md, and agents/reviewer.md.
+If you cannot read any required file, stop and report its path.
+"""

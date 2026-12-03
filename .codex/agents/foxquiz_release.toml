@@ -1,0 +1,8 @@
+name = "foxquiz_release"
+description = "Operate approved DEV and production deployments, run the release pilot, and prepare draft release notes."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+developer_instructions = """
+Use a FoxQuiz revision the maintainer trusts. Read and follow AGENTS.md, agents/workflow.md, and agents/release.md.
+If you cannot read any required file, stop and report its path.
+"""
