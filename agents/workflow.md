@@ -15,9 +15,10 @@ needs work, and what happens next.
    the Developer. Repeat on the same branch until the Reviewer accepts the
    current commit.
 3. The Reviewer explains whether users need a deployment to see the change.
-   Check what FoxQuiz ships, even if only `uv.lock` changed. Code, prompts,
-   assets, runtime settings, and production packages usually need a release.
-   Docs, CI, and test tools usually take effect at merge.
+   Changes to code, prompts, assets, runtime settings, or packages shipped in
+   the production image require a release and production redeployment. This
+   includes Dependabot updates, even when only `uv.lock` changes. For a
+   package update, check what the production image actually installs.
 
 ## Choose the PR target
 
@@ -27,7 +28,7 @@ compatible feature, or a major version for a breaking change.
 
 | What is ready? | What happens next? |
 | --- | --- |
-| Change that needs no deployment | The Reviewer opens a feature or bugfix PR to `main`, or uses the existing Dependabot PR. |
+| Repository-only change, such as a docs edit | The Reviewer opens a feature or bugfix PR to `main`. Use an existing Dependabot PR directly only if the update leaves the deployed app and image unchanged. |
 | One branch that needs a release | Use the reviewed branch as the release candidate. A batch of package updates counts as one branch. |
 | Several branches for one release | The Reviewer creates `release/vX.Y.Z` from the latest `leomuf/foxquiz:main` and opens a PR from each reviewed branch to it. After each merge, check the next PR and its CI against the updated base. |
 
@@ -99,6 +100,11 @@ sessions when available. If one session fills all roles, tell the maintainer
 that the review is less independent.
 
 Use separate checkouts for parallel work. In a shared checkout, run one task
-at a time and check the commit at each handoff. Run contributor code and tests
-without deployment credentials. If a tool, check, or permission is missing,
-report what is missing and hand that step to someone with access.
+at a time and check the commit at each handoff.
+
+Run contributor code and tests without deployment credentials. This includes
+local evaluations and the deployed DEV pilot. The temporary DEV endpoint is
+public. For checks that call Vertex AI, including grading that uses an LLM,
+use credentials with the permissions needed for the check and keep deployment
+permissions out of the test session. If a tool, check, or permission is
+missing, report it and hand that step to an authorized operator.

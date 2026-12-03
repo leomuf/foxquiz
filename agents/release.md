@@ -16,9 +16,9 @@ Use a clean checkout under the operator's control. `scripts/deploy.sh` deploys
 the source from its own checkout. For DEV, use the reviewed commit. For
 production, use the verified merge commit from `main`. Before running even a
 preview, compare the script, build inputs, hooks, and tools that will use
-deployment credentials with the trusted revision. Resolve changes with the Reviewer and maintainer first. Use trusted
-installed tools. If the session cannot isolate credentials, hand deployment
-to a trusted operator. Run pilot tests and grading with separate test access.
+deployment credentials with the trusted revision. Resolve changes with the
+Reviewer and maintainer first. Use trusted installed tools. If the session
+cannot isolate credentials, hand deployment to a trusted operator.
 
 ## Report each deployment
 
@@ -29,6 +29,7 @@ for commands, approvals, and checks.
   version, runtime settings, and database. Return the tested commit and tree,
   smoke checks, database isolation check, pilot grades for each case, and
   any failures to the Reviewer. Share only redacted results and evidence links.
+  Follow the [test access rules](workflow.md#work-across-assistants) for the pilot and grading.
 - **Production.** Fetch `main` from `leomuf/foxquiz`. Include the version, tag,
   commit, tree, DEV results, settings, and rollback target in the preview.
   Report the deployed revision, version, and health. If deployment fails,

@@ -9,8 +9,8 @@ check against the code and test results.
   error handling, and test coverage. Look for unclear code, missing access
   checks, unsafe input, exposed secrets, and sensitive data in logs.
 - Run fast checks during branch review. Use the [evaluation guide](../tests/eval/datasets/README.md)
-  to choose tests for behavior that changed. Arrange checks that need cloud
-  access with an operator using separate test credentials.
+  to choose tests for behavior that changed. Follow the
+  [test access rules](workflow.md#work-across-assistants) for cloud checks.
 - For each issue, name the file, explain the impact, and say how the Developer
   can verify the fix. Remove sensitive values from findings.
 
