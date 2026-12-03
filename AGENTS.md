@@ -2,28 +2,9 @@
 
 ## Recurring FoxQuiz Maintenance
 
-The main chat coordinates the assistant-independent roles defined in
-[`agents/developer.md`](agents/developer.md),
-[`agents/reviewer.md`](agents/reviewer.md), and
-[`agents/release.md`](agents/release.md).
-Follow [the shared workflow](agents/workflow.md) for task assignment,
-handoffs, status reporting, and approval boundaries. The Developer hands off a
-tested branch before PR creation. The Reviewer assesses deployment impact,
-routes the PR to main or a release integration branch, and recommends the
-version for releases. Batch dependency updates on one branch for evaluation.
-The Release agent operates DEV and production. Merged runtime changes reach
-users after the approved production redeployment.
-Keep dependent phases sequential and isolate concurrent work in separate checkouts.
-Use native subagents or separate sessions when available. Otherwise perform the
-roles sequentially and disclose that same-session review has less independence.
-Keep deployment credentials out of contributor work and review sessions.
-Assistant-specific adapters, including `.codex/agents/`, load the shared roles.
-The coordinator reports each agent's task, status, branch/PR, and next action.
-Only ask for approval after preparing the concrete candidate and evidence.
-Require explicit human approval for DEV deployment, PR merge, production
-deployment, and separately for GitHub release publication. No agent may enable
-auto-merge or treat another agent's recommendation as human authorization.
-These roles run when assigned from chat; this configuration creates no schedule.
+Follow the [maintenance workflow](agents/workflow.md) for features, fixes,
+dependency updates, and releases. To use another assistant or find the model
+settings, see [Set up your assistant](docs/development/subagents.md#set-up-your-assistant).
 
 ## Prerequisites
 
@@ -48,14 +29,9 @@ Start with 1-2 eval cases, run `agents-cli eval generate`, then `agents-cli eval
 ### Phase 4: Pre-Deployment Tests
 Run `uv run pytest tests/unit tests/integration`. Fix issues until all tests pass.
 
-### Phase 5: Deploy to Dev
-For release candidates, the release agent previews the DEV plan with
-`scripts/deploy.sh` and obtains explicit human approval before applying it.
-Follow the [Final Pre-Release Gate](CONTRIBUTING.md#step-31-final-pre-release-gate).
+### Phases 5 and 6: Deploy to DEV and production
 
-### Phase 6: Production Deployment
-The release agent previews the production plan for the verified merged commit
-and obtains separate human approval before applying it with `scripts/deploy.sh`.
+Follow the [Release agent guide](agents/release.md) for FoxQuiz deployments.
 When setting up production infrastructure, ask the maintainer to choose a
 single-project deployment or a full CI/CD pipeline with `agents-cli infra cicd`.
 
@@ -74,7 +50,6 @@ single-project deployment or a full CI/CD pipeline with `agents-cli infra cicd`.
 | `agents-cli eval optimize` | Auto-tune agent prompts using eval data |
 | `agents-cli lint` | Check code quality |
 | `agents-cli infra single-project` | Set up project infrastructure (Terraform) |
-| `agents-cli deploy` | Deploy to dev |
 | `agents-cli scaffold enhance` | Add deployment target or CI/CD to project |
 | `agents-cli scaffold upgrade` | Upgrade project to latest version |
 

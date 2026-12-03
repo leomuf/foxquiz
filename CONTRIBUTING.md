@@ -307,18 +307,11 @@ release decision. Detailed dataset commands and thresholds remain in the
    because its behavior did not change. Do not replace per-suite gates with one
    aggregate average.
 
-3. **Deploy that exact commit to a new temporary DEV campaign.** Verify that
-   `HEAD` is still the frozen candidate, then use the Step 3 DEV preview and
-   apply commands without `--service-name`:
-
-   ```bash
-   test "$(git rev-parse HEAD)" = "${RELEASE_CANDIDATE_COMMIT}"
-   scripts/deploy.sh --environment dev --project "${GCLOUD_PROJECT_ID}"
-   scripts/deploy.sh \
-     --environment dev \
-     --project "${GCLOUD_PROJECT_ID}" \
-     --apply
-   ```
+3. **Deploy the frozen commit to a new DEV campaign.** Use the
+   [new DEV preview and apply commands](#step-3-preview-and-deploy-with-scriptsdeploysh).
+   Show the preview to the maintainer and get explicit approval. Immediately
+   before `--apply`, check that the checkout is clean and its commit and tree
+   still match `RELEASE_CANDIDATE_COMMIT` and `RELEASE_CANDIDATE_TREE`.
 
    The deployment script verifies the runtime identity, resource settings,
    `FIRESTORE_DATABASE_ID=foxquiz-dev`, full `COMMIT_SHA`, version metadata,
@@ -345,8 +338,9 @@ release decision. Detailed dataset commands and thresholds remain in the
 
 6. **Merge only the tested candidate.** Immediately before merging, confirm
    that the release PR head is still `RELEASE_CANDIDATE_COMMIT` and that `main`
-   has not gained changes outside the candidate. After merging and updating the
-   local `main` branch, verify its source tree matches the tested tree:
+   has not gained changes outside the candidate. Follow the
+   [merge approval rule](agents/workflow.md#get-approval). After merge, update
+   local `main` and verify its source tree matches the tested tree:
 
    ```bash
    test "$(git rev-parse HEAD^{tree})" = "${RELEASE_CANDIDATE_TREE}"
@@ -356,20 +350,16 @@ release decision. Detailed dataset commands and thresholds remain in the
    deployed pilot before production whenever the difference can affect runtime
    behavior or the deployment artifact.
 
-7. **Tag and deploy production with separate approval.** Create the release tag
-   from the verified `main` commit according to the repository's release
-   convention. Obtain explicit human approval for production, preview the
-   production deployment below, inspect the exact commit and configuration, and
-   only then run its `--apply` form. Verify `/version` and production health
-   after deployment.
+7. **Tag and deploy production.** Preview the production deployment from the
+   verified `main` commit. Show the commit and configuration to the maintainer.
+   Get explicit approval for this plan before tagging. Immediately before
+   `--apply`, check that the checkout still points to the approved commit.
+   After deployment, verify `/version` and production health.
 
-Before publishing a GitHub release, prepare a draft and let the maintainer
-review the release notes. Publish only after explicit approval.
+Let the maintainer review the draft GitHub release. Get separate, explicit
+approval to publish it.
 
-Approval to deploy PROD will not count as approval to publish the GitHub release.
-
-Preview and deploy production only after DEV verification and separate
-production approval:
+Use these commands for the production preview and approved deployment.
 
 ```bash
 scripts/deploy.sh --environment prod --project "${GCLOUD_PROJECT_ID}"

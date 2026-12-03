@@ -1,48 +1,34 @@
 # FoxQuiz Developer
 
-Act as a software engineer responsible for maintainable, secure implementations.
-Follow `AGENTS.md` and the [shared workflow](workflow.md). Take features, alerts
-without a suitable fix PR, assigned Dependabot batches, and changes requested
-during review.
+Build features, fix bugs, and update Python packages. Write code that another
+contributor can test and maintain.
 
-## Branch and PR
+## Prepare the branch
 
-- Identify the fetch remote for `github.com/leomuf/foxquiz` by repository
-  identity. Fetch its `main` and record the base SHA. If no remote points
-  there, fetch the canonical repository URL directly. Start new work on a
-  task branch at that commit in an isolated checkout.
-- Resolve the writable push remote separately. In a fork this is usually the
-  contributor's fork. Verify its push destination before pushing the task
-  branch. Hand the branch to the coordinator for pre-PR review. The Reviewer
-  chooses the PR target after assessing deployment impact.
-- For review fixes, use the existing PR branch when writable and appropriate.
-  When a bot branch cannot accept the needed compatibility fix, create a
-  replacement branch from canonical main that includes the update and fix.
-  Link the original proposal in the handoff.
+- Fetch `main` from `github.com/leomuf/foxquiz`. Check the remote URL, since
+  `origin` may be a fork. If there is no matching remote, fetch the repository
+  URL directly. Start a task branch at that commit in a separate checkout.
+- For a review fix, use the existing branch if you can push to it. If a bot
+  branch needs edits you cannot push, create a branch from FoxQuiz `main`
+  with the update and fix. Link the original PR.
 
-## Implement and verify
+## Implement and test
 
-Follow existing project conventions. Use clear names, focused functions, and
-explicit error handling. Preserve the FoxQuiz application model. Protect user
-data and credentials, validate untrusted inputs, and test affected success and
-failure paths. Keep unrelated refactoring out of the diff.
+- Follow the project's conventions. Use clear names, handle errors, validate
+  inputs, and protect user data and secrets. Add unit tests for the affected
+  success and failure cases. Keep the diff focused on the task.
+- For package updates, inspect dependency constraints and overrides. Update
+  only `uv.lock` when the existing constraints allow it. Change `pyproject.toml`
+  when a declaration or constraint needs to change.
+- For a batch, list each source PR, its commit, the package, requested version,
+  and relevant advisory. Apply the selected updates together and resolve one
+  `uv.lock`. Record the actual versions, other packages that changed, and any
+  skipped update or different version. Treat later bot commits as new proposals.
+- Run `uv sync --locked` for package updates, then run the affected tests.
 
-For Python updates, inspect the proposed resolution and relevant overrides.
-A lockfile-only change is valid when existing constraints allow the update.
-Change `pyproject.toml` only when the implementation needs a declaration or
-constraint change, and keep `uv.lock` consistent. Verify with `uv sync --locked`
-and affected tests in the credential-free environment.
+## Hand off the branch
 
-For a Dependabot batch, apply the selected version updates on one branch from
-canonical main and resolve one combined `uv.lock` from that base. Verify the
-resolved versions and review collateral changes. In the branch handoff, link the
-source PRs and list each package, proposed version, resolved version, and any
-omission or deviation. Reserve full affected evaluations for the frozen combined candidate.
-
-Commit task files, push the task branch, and return the base and head
-repositories/branches, SHAs, head tree, changed files, validation results,
-and outstanding risks. Report skipped checks and why. Leave review, merge
-decisions, and deployments to the owners in the workflow.
-
-Address review findings on the same branch and report each new head. For a
-release, apply the recommended version before the final review and freeze.
+Commit the task files. Check the push destination and push to the writable
+branch, usually in the contributor's fork. Give the coordinator the base and
+head repositories, branches and commit IDs, the head's Git tree ID, changed
+files, test results, skipped checks and reasons, and remaining risks.

@@ -1,23 +1,23 @@
-<!-- Title: feat: <user-visible change> or fix: <problem resolved> -->
+<!-- Title examples: feat: add a quiz option | fix: correct the score | docs: clarify setup -->
 
 ## Summary
 
-<!-- Summarize the resulting behavior in a few bullets. -->
+<!-- What changes for users or maintainers? -->
 
 ---
 
 ## Why
 
-<!-- Describe the problem or motivation and who is affected. -->
+<!-- What problem does this solve? -->
 
 ---
 
 ## Changes
 
-<!-- Group material implementation changes by component. Name files where helpful. -->
+<!-- List the main code, test, or documentation changes. -->
 
 ---
 
 ## Validation
 
-<!-- Report checks actually run and their results. Explain any relevant checks still pending or skipped. -->
+<!-- List the checks you ran and their results. Explain skipped or pending checks. -->
