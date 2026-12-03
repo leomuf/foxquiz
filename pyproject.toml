@@ -49,11 +49,6 @@ lint = [
     "codespell>=2.4.3,<3.0.0",
 ]
 
-[tool.uv]
-# The Vertex evaluation extra pins LiteLLM below its first patched release.
-# Keep the security fix until the SDK accepts it (GHSA-3cv6-jpf6-8222).
-override-dependencies = ["litellm==1.88.6"]
-
 [tool.ruff]
 line-length = 88
 target-version = "py311"
