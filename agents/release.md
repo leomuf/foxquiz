@@ -10,6 +10,29 @@ known limits where relevant. After merge, check the notes against the PRs includ
 in `main`. If the version or tag is unclear, keep a local draft and
 ask the coordinator to resolve it.
 
+### Draft the public GitHub release
+
+Use this structure for the public release notes. The release PR follows its
+[own template](../.github/PULL_REQUEST_TEMPLATE/release.md).
+
+1. Title the release `🦊 FoxQuiz vX.Y.Z: <short description>`. Use a concise
+   phrase that describes the main change, such as `Dependency and Security Updates`.
+2. Open with a short English summary of what changed for users. Immediately
+   below it, place `🌐 **Play Online Now:** [https://foxquiz.app](https://foxquiz.app)`.
+3. Group the changes under descriptive headings such as **Security updates**
+   and **Dependency updates**. Include migration steps or known limitations
+   when they affect users.
+4. Add a **Validation** section after the changes. Summarize the checks that
+   actually ran, including applicable CI, live evaluations, the DEV pilot,
+   and production health checks. Include useful case counts or pass results.
+   Keep pending checks marked as pending and omit private cloud identifiers
+   and DEV URLs.
+5. End with links to the release PR and the full GitHub comparison from the
+   previous release tag.
+
+Update the draft with the final verified results and ask the maintainer for
+separate approval before publishing it.
+
 ## Prepare the deployment
 
 Use a clean checkout under the operator's control. `scripts/deploy.sh` deploys
