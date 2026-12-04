@@ -7,12 +7,16 @@ import os
 import re
 import shutil
 import subprocess
+import tomllib
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = PROJECT_ROOT / "scripts" / "deploy.sh"
 TEST_PROJECT = "sample-project-123"
 DEV_SERVICE = "svc-0123456789abcdefabcd"
+PROJECT_VERSION = tomllib.loads(
+    (PROJECT_ROOT / "pyproject.toml").read_text(encoding="utf-8")
+)["project"]["version"]
 
 
 def run_dry_run(*arguments: str) -> subprocess.CompletedProcess[str]:
@@ -44,7 +48,7 @@ def test_dev_dry_run_renders_isolated_bounded_deployment() -> None:
     )
     assert "Firestore database: foxquiz-dev" in result.stdout
     assert "--max-instances 2" in result.stdout
-    assert "AGENT_VERSION=1.4.1-dev" in result.stdout
+    assert f"AGENT_VERSION={PROJECT_VERSION}-dev" in result.stdout
     assert "--revision-suffix" not in result.stdout
     assert "Final revision:" not in result.stdout
     assert "Dry run only" in result.stdout
@@ -61,10 +65,12 @@ def test_prod_dry_run_renders_fixed_production_deployment() -> None:
         f"foxquiz-prod-runtime@{TEST_PROJECT}.iam.gserviceaccount.com" in result.stdout
     )
     assert "Firestore database: (default)" in result.stdout
-    assert "Version: 1.4.1" in result.stdout
+    assert f"Version: {PROJECT_VERSION}\n" in result.stdout
     assert "--max-instances 3" in result.stdout
+    revision_version = PROJECT_VERSION.replace(".", "p")
     revision_match = re.search(
-        r"Final revision: (foxquiz-\d{8}t\d{6}z-v1p4p1)", result.stdout
+        rf"Final revision: (foxquiz-\d{{8}}t\d{{6}}z-v{re.escape(revision_version)})\n",
+        result.stdout,
     )
     assert revision_match
     revision_suffix = revision_match.group(1).removeprefix("foxquiz-")
